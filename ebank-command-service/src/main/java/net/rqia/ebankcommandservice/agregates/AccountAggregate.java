@@ -4,6 +4,7 @@ import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.enums.AccountStatus;
 import net.rqia.ebankcommandservice.events.AccountCreatedEvent;
 import org.axonframework.commandhandling.CommandHandler;
+import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
@@ -27,5 +28,13 @@ public class AccountAggregate {
                 command.getCurrency(),
                 AccountStatus.CREATED
         ));
+    }
+
+    @EventSourcingHandler
+    public void on(AccountCreatedEvent event){
+        this.accountId = event.getAccountId();
+        this.balance = event.getInitialBalance();
+        this.currency = event.getCurrency();
+        this.status = event.getStatus();
     }
 }

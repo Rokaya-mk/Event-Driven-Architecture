@@ -3,9 +3,8 @@ package net.rqia.ebankcommandservice.controllers;
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.dtos.CreateAccountRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -25,6 +24,12 @@ public class EbankCommandController {
                 request.initialBalance(), request.currency()
         ));
         return response;
+    }
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String exceptionHandler(Exception e){
+        return e.getMessage();
     }
 
 }

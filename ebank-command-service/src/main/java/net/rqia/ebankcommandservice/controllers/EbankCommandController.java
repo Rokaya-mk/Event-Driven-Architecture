@@ -1,6 +1,7 @@
 package net.rqia.ebankcommandservice.controllers;
 
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
+import net.rqia.ebankcommandservice.commands.CreditAccountCommand;
 import net.rqia.ebankcommandservice.dtos.CreateAccountRequestDTO;
 import net.rqia.ebankcommandservice.dtos.CreditAccountRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
@@ -33,9 +34,11 @@ public class EbankCommandController {
 
     @PostMapping("/credit")
     public CompletableFuture<String> createAccount(CreditAccountRequestDTO request){
-        CompletableFuture<String> response = commandGateway.send(new CreateAccountCommand(
-                UUID.randomUUID().toString(),
-                request.initialBalance(), request.currency()
+        CompletableFuture<String> response = commandGateway.send(
+                new CreditAccountCommand(
+                        request.accountId(),
+                        request.amount(),
+                        request.currency()
         ));
         return response;
     }

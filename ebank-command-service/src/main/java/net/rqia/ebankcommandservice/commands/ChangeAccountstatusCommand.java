@@ -7,7 +7,7 @@ import org.axonframework.modelling.command.TargetAggregateIdentifier;
 
 @Getter
 @AllArgsConstructor
-public class changeAccountstatusCommand {
+public class ChangeAccountstatusCommand {
     @TargetAggregateIdentifier
     private String accountId;
     private AccountStatus accountStatus;

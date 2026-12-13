@@ -1,11 +1,14 @@
 package net.rqia.ebankcommandservice.agregates;
 
 import lombok.extern.slf4j.Slf4j;
+import net.rqia.ebankcommandservice.commands.ChangeAccountstatusCommand;
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.commands.CreditAccountCommand;
+import net.rqia.ebankcommandservice.dtos.ChangeAccountStatusRequestDTO;
 import net.rqia.ebankcommandservice.enums.AccountStatus;
 import net.rqia.ebankcommandservice.events.AccountCreatedEvent;
 import net.rqia.ebankcommandservice.events.AccountCreditedEvent;
+import net.rqia.ebankcommandservice.events.ChangeAccountStatusEvent;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
@@ -46,6 +49,17 @@ public class AccountAggregate {
                 command.getCurrency()
         ));
     }
+
+    @CommandHandler
+    public void handle(ChangeAccountstatusCommand command){
+        log.info("*** ChangeAccountstatusCommand Received ***");
+
+        if(this.status.equals(command.getAccountStatus())) throw new RuntimeException("Account already activated");
+        AggregateLifecycle.apply(new ChangeAccountStatusEvent(
+                command.getAccountId(),
+                command.getAccountStatus()
+        ));
+    }
     @EventSourcingHandler
     public void on(AccountCreatedEvent event){
         log.info("=== AccountCreatedEvent Occured === ");
@@ -60,5 +74,12 @@ public class AccountAggregate {
         log.info("=== AccountCreditedEvent Occured === ");
         this.accountId = event.getAccountId();
         this.balance = this.balance + event.getAmount() ;
+    }
+
+    @EventSourcingHandler
+    public void on(ChangeAccountStatusEvent event){
+        log.info("=== ChangeAccountStatusEvent Occured === ");
+        this.accountId = event.getAccountId();
+        this.status = event.getNewStatus() ;
     }
 }

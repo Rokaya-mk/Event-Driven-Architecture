@@ -1,7 +1,9 @@
 package net.rqia.ebankcommandservice.controllers;
 
+import net.rqia.ebankcommandservice.commands.ChangeAccountstatusCommand;
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.commands.CreditAccountCommand;
+import net.rqia.ebankcommandservice.dtos.ChangeAccountStatusRequestDTO;
 import net.rqia.ebankcommandservice.dtos.CreateAccountRequestDTO;
 import net.rqia.ebankcommandservice.dtos.CreditAccountRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
@@ -40,6 +42,16 @@ public class EbankCommandController {
                         request.amount(),
                         request.currency()
         ));
+        return response;
+    }
+
+    @PostMapping("/changeStatus")
+    public CompletableFuture<String> createAccount(ChangeAccountStatusRequestDTO request){
+        CompletableFuture<String> response = commandGateway.send(
+                new ChangeAccountstatusCommand(
+                        request.accountId(),
+                        request.accountStatus()
+                ));
         return response;
     }
 

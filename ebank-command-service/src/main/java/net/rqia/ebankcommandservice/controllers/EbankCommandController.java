@@ -3,9 +3,11 @@ package net.rqia.ebankcommandservice.controllers;
 import net.rqia.ebankcommandservice.commands.ChangeAccountstatusCommand;
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.commands.CreditAccountCommand;
+import net.rqia.ebankcommandservice.commands.DebitAccountCommand;
 import net.rqia.ebankcommandservice.dtos.ChangeAccountStatusRequestDTO;
 import net.rqia.ebankcommandservice.dtos.CreateAccountRequestDTO;
 import net.rqia.ebankcommandservice.dtos.CreditAccountRequestDTO;
+import net.rqia.ebankcommandservice.dtos.DebitAccountRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.http.HttpStatus;
@@ -35,7 +37,7 @@ public class EbankCommandController {
     }
 
     @PostMapping("/credit")
-    public CompletableFuture<String> createAccount(CreditAccountRequestDTO request){
+    public CompletableFuture<String> creditAccount(CreditAccountRequestDTO request){
         CompletableFuture<String> response = commandGateway.send(
                 new CreditAccountCommand(
                         request.accountId(),
@@ -45,8 +47,19 @@ public class EbankCommandController {
         return response;
     }
 
+    @PostMapping("/debit")
+    public CompletableFuture<String> debitAccount(DebitAccountRequestDTO request){
+        CompletableFuture<String> response = commandGateway.send(
+                new DebitAccountCommand(
+                        request.accountId(),
+                        request.amount(),
+                        request.currency()
+                ));
+        return response;
+    }
+
     @PostMapping("/changeStatus")
-    public CompletableFuture<String> createAccount(ChangeAccountStatusRequestDTO request){
+    public CompletableFuture<String> changeStatusAccount(ChangeAccountStatusRequestDTO request){
         CompletableFuture<String> response = commandGateway.send(
                 new ChangeAccountstatusCommand(
                         request.accountId(),

@@ -4,11 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import lombok.*;
 import net.rqia.ebankcommandservice.enums.AccountStatus;
 
 import java.time.Instant;
 
 @Entity
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class BankAccount {
     @Id
     private String accountId;

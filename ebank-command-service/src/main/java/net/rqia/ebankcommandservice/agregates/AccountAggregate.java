@@ -1,5 +1,6 @@
 package net.rqia.ebankcommandservice.agregates;
 
+import lombok.extern.slf4j.Slf4j;
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.enums.AccountStatus;
 import net.rqia.ebankcommandservice.events.AccountCreatedEvent;
@@ -10,6 +11,7 @@ import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
 
 @Aggregate
+@Slf4j
 public class AccountAggregate {
     @AggregateIdentifier
     private String accountId;
@@ -21,6 +23,7 @@ public class AccountAggregate {
 
     @CommandHandler
     public AccountAggregate(CreateAccountCommand command){
+        log.info("*** CreateAccountCommand Received *** ");
         if (command.getInitialBalance()<=0) throw new RuntimeException("Initial balance must be positive");
         AggregateLifecycle.apply(new AccountCreatedEvent(
                 command.getAccountId(),
@@ -32,6 +35,7 @@ public class AccountAggregate {
 
     @EventSourcingHandler
     public void on(AccountCreatedEvent event){
+        log.info("=== AccountCreatedEvent Occured === ");
         this.accountId = event.getAccountId();
         this.balance = event.getInitialBalance();
         this.currency = event.getCurrency();

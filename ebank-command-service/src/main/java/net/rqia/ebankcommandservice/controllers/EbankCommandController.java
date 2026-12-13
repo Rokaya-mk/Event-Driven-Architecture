@@ -3,19 +3,23 @@ package net.rqia.ebankcommandservice.controllers;
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.dtos.CreateAccountRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
+import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/command/accounts")
 public class EbankCommandController {
     private CommandGateway commandGateway;
+    private EventStore eventStore;
 
-    public EbankCommandController(CommandGateway commandGateway) {
+    public EbankCommandController(CommandGateway commandGateway, EventStore eventStore) {
         this.commandGateway = commandGateway;
+        this.eventStore = eventStore;
     }
     @PostMapping("/create")
     public CompletableFuture<String> createAccount(CreateAccountRequestDTO request){
@@ -30,6 +34,11 @@ public class EbankCommandController {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String exceptionHandler(Exception e){
         return e.getMessage();
+    }
+
+    @GetMapping("/eventStore/{accountId}")
+    public Stream eventStore(@PathVariable String accountId){
+        return eventStore.readEvents(accountId).asStream() ;
     }
 
 }

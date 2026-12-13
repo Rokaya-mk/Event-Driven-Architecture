@@ -2,6 +2,7 @@ package net.rqia.ebankcommandservice.controllers;
 
 import net.rqia.ebankcommandservice.commands.CreateAccountCommand;
 import net.rqia.ebankcommandservice.dtos.CreateAccountRequestDTO;
+import net.rqia.ebankcommandservice.dtos.CreditAccountRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,15 @@ public class EbankCommandController {
     }
     @PostMapping("/create")
     public CompletableFuture<String> createAccount(CreateAccountRequestDTO request){
+        CompletableFuture<String> response = commandGateway.send(new CreateAccountCommand(
+                UUID.randomUUID().toString(),
+                request.initialBalance(), request.currency()
+        ));
+        return response;
+    }
+
+    @PostMapping("/credit")
+    public CompletableFuture<String> createAccount(CreditAccountRequestDTO request){
         CompletableFuture<String> response = commandGateway.send(new CreateAccountCommand(
                 UUID.randomUUID().toString(),
                 request.initialBalance(), request.currency()

@@ -31,7 +31,7 @@ public class AccountAggregate {
                 command.getAccountId(),
                 command.getInitialBalance(),
                 command.getCurrency(),
-                AccountStatus.ACTIVATED
+                AccountStatus.CREATED
         ));
     }
 
